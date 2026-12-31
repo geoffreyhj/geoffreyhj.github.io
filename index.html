@@ -126,7 +126,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-
 /* ---------- Project modules ---------- */
 .modules { display: flex; flex-direction: column; align-items: center; }
 .m-video { width: 76%; max-width: 100%; padding: 100px 0; }
-.m-video.first-tall { padding-bottom: 145px; }
 .video-card {
   position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; max-width: 100%;
   background: var(--video);
@@ -159,12 +158,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-
   color: var(--mauve);
   text-align: right;
 }
-.m-text { width: 100%; max-width: 800px; text-align: center; }
-.m-text p { margin: 0; padding: 5px 0 10px; font: 400 28px/1.3 var(--serif); color: var(--soft); }
-.m-image { width: 64%; max-width: 100%; padding-top: 12px; padding-bottom: 20px; }
-.m-image img { width: 100%; height: auto; }
-.m-tree { display: flex; align-items: center; justify-content: center; gap: 8px; padding-bottom: 0; width: 100%; }
-.m-tree figure { margin: 0; }
 .m-column { width: 58%; max-width: 100%; padding: 110px 0 100px; display: flex; flex-direction: column; gap: 100px; }
 .m-column img { width: 100%; height: auto; }
 .m-grid { width: 100%; display: flex; flex-direction: column; }
@@ -215,10 +208,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-
   .cover .d, .cover .y { line-height: 20px; }
   .cover .d { padding-top: 10px; }
   .m-video { width: 100%; padding: 50px 0; }
-  .m-video.first-tall { padding-bottom: 70px; }
   .caption p { font-size: 18px; }
-  .m-text p { font-size: 22px; }
-  .m-image, .m-column { width: 100%; }
+  .m-column { width: 100%; }
   .m-column { padding: 50px 0; gap: 40px; }
   .other { padding-top: 34px; }
   .other h3 { font-size: 17px; line-height: 17px; margin-bottom: 18px; }
@@ -240,8 +231,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-
   .cover-details { height: auto; }
   .details-inner { padding: 28px 8%; }
   .cover .t { font-size: 14px; line-height: 17px; padding-bottom: 4px; }
-  .m-tree { flex-direction: column; }
-  .m-tree figure { width: 100% !important; }
   .m-grid .row { flex-direction: column; }
   .m-grid .row > figure { flex: none !important; width: 100%; }
   .video-card .play { width: 60px; height: 60px; }
@@ -292,10 +281,7 @@ const PAGES = {
     tagline: "Harvard University | Creative Producer Internship Work",
     cover: "cov-harvard",
     modules: [
-      { type: "video", host: "ccv", id: "QDWnLQSNqyM", tall: true },
-      { type: "text", text: "Reference & Feedback" },
-      { type: "image", src: "ha-1", ar: 768 / 308 },
-      { type: "tree", items: [["ha-2", 380, 427], ["ha-3", 282, 505]] },
+      { type: "video", host: "ccv", id: "QDWnLQSNqyM" },
       { type: "video", host: "ccv", id: "BggzRHtI4r-" },
       { type: "video", host: "ccv", id: "KS87He-AQBt" },
       { type: "video", host: "ccv", id: "8WT-k7SJAKg" },
@@ -369,16 +355,10 @@ function renderModule(m, i) {
     const player = m.host === "file"
       ? `<video src="${esc(m.id)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} aria-label="${esc(m.cap || "Video")}" controls preload="metadata" playsinline></video>`
       : `<iframe src="${embedUrl(m)}" title="${esc(m.cap || "Video")}" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe>`;
-    return `<section class="m-video${m.tall ? " first-tall" : ""}">
+    return `<section class="m-video">
       <div class="video-frame">${player}</div>
       ${m.cap ? `<div class="caption"><p>${esc(m.cap)}</p></div>` : ""}
     </section>`;
-  }
-  if (m.type === "text") return `<section class="m-text"><p>${esc(m.text)}</p></section>`;
-  if (m.type === "image") return `<section class="m-image">${img(m.src, 768, 308, "")}</section>`;
-  if (m.type === "tree") {
-    return `<section class="m-tree">${m.items.map(([n, w, h]) =>
-      `<figure style="width:${w}px;max-width:100%">${img(n, w, h, "")}</figure>`).join("")}</section>`;
   }
   if (m.type === "column") {
     return `<section class="m-column">${m.items.map(([n, w, h]) => img(n, w, h, "")).join("")}</section>`;
