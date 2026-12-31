@@ -275,6 +275,7 @@ const PAGES = {
     blurb: "As a filmmaker,\nhe strives to be a storyteller of life.",
     cover: "cov-film",
     modules: [
+      { type: "video", host: "file", id: "ai-demo.mp4", poster: "ai-demo.jpg", cap: "AI 制作 Demo 展示" },
       { type: "video", host: "bili", id: "BV1QpBMYCEKL", cap: "Documentary for LineUp Surf Club" },
       { type: "video", host: "bili", id: "BV1Yg4P6KE9T", cap: "Sleight of Hand" },
       { type: "video", host: "ccv", id: "2qVDPo6DH8m", cap: "Family First" },
@@ -366,7 +367,7 @@ function embedUrl(m) {
 function renderModule(m, i) {
   if (m.type === "video") {
     const player = m.host === "file"
-      ? `<video src="${m.id}" controls preload="metadata" playsinline></video>`
+      ? `<video src="${esc(m.id)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} aria-label="${esc(m.cap || "Video")}" controls preload="metadata" playsinline></video>`
       : `<iframe src="${embedUrl(m)}" title="${esc(m.cap || "Video")}" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe>`;
     return `<section class="m-video${m.tall ? " first-tall" : ""}">
       <div class="video-frame">${player}</div>
